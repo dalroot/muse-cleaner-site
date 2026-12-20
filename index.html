@@ -252,24 +252,20 @@ footer{background:linear-gradient(180deg,var(--black2),var(--black));color:#D8C6
 /* ---------- hanging doll ---------- */
 #doll-zone{position:fixed;top:0;inset-inline-end:176px;z-index:70;width:118px;pointer-events:none}
 #doll-swing{transform-origin:50% 0;will-change:transform}
-#doll-string{width:2px;height:88px;margin:0 auto;background:linear-gradient(#D9BFA5,#EAD9C4);transition:height .3s ease-out}
+#doll-string{width:2px;height:88px;margin:0 auto;background:linear-gradient(#D9BFA5,#EAD9C4)}
 #doll-knot{width:9px;height:9px;border-radius:50%;background:var(--coral);margin:-3px auto 0;box-shadow:0 2px 6px rgba(217,72,59,.4)}
-#doll{pointer-events:auto;cursor:pointer;width:118px;height:118px;margin-top:-4px;filter:drop-shadow(0 12px 18px rgba(180,110,60,.25));transition:transform .3s;background:radial-gradient(circle at 50% 42%,rgba(255,217,196,.85),rgba(255,217,196,0) 68%);border-radius:50%;overflow:hidden}
+#doll{pointer-events:auto;cursor:pointer;width:118px;height:118px;margin-top:-4px;filter:drop-shadow(0 14px 16px rgba(180,110,60,.28));transition:transform .3s}
 #doll:hover{transform:scale(1.06)}
-#doll .doll-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#doll video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+#doll .doll-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#doll video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s}
 #doll video.ready{opacity:1}
-#bubble{pointer-events:auto;position:absolute;top:120px;inset-inline-end:104px;width:210px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;border-start-end-radius:4px;padding:12px 15px;font-size:14px;font-weight:600;line-height:1.75;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .3s,transform .3s}
+#bubble{pointer-events:none;position:absolute;top:calc(var(--string-l,88px) + 40px);inset-inline-end:104px;width:210px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;border-start-end-radius:4px;padding:12px 15px;font-size:14px;font-weight:600;line-height:1.75;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .3s,transform .3s}
 #bubble.show{opacity:1;transform:none}
 #doll{position:relative}
-#voice-toggle{z-index:2;pointer-events:auto;position:absolute;bottom:0;inset-inline-end:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;padding:0}
-#voice-toggle.on{background:var(--coral);border-color:var(--coral);color:#fff}
-#doll{--talk:0}
-#doll.talking{animation:talkPulse .26s ease-in-out infinite alternate}
-@keyframes talkPulse{from{scale:calc(1 + var(--talk)*0.02)}to{scale:calc(1.045 + var(--talk)*0.06)}}
-@media(max-width:680px){#voice-toggle{width:32px;height:32px;font-size:14px}}
+#doll.bobbing{animation:bobPulse .5s ease-in-out infinite alternate}
+@keyframes bobPulse{from{scale:1}to{scale:1.035}}
 #bubble b{color:var(--coral-ink)}
-@media(max-width:680px){#doll-zone{width:84px;inset-inline-end:12px}#doll{width:84px;height:84px}#doll-string{height:70px}#bubble{width:168px;top:100px;inset-inline-end:76px;font-size:12.5px}
+@media(max-width:680px){#doll-zone{width:84px;inset-inline-end:20px}#doll{width:84px;height:84px}#doll-string{height:70px}#bubble{width:168px;top:calc(var(--string-l,70px) + 30px);inset-inline-end:76px;font-size:12.5px}
 .nav-links{display:none}.brand{font-size:16px;white-space:nowrap;gap:7px}.brand img{width:30px;height:30px}.nav{padding:9px 12px;gap:8px}.nav .btn-sm{padding:8px 13px;font-size:13px;white-space:nowrap}.star-label{display:none}}
 @media(prefers-reduced-motion:reduce){#doll-swing{animation:none}.reveal{transition:none;opacity:1;transform:none}}
 
@@ -303,10 +299,9 @@ html[dir="ltr"] .sec-sub,html[dir="ltr"] .card p,html[dir="ltr"] details p{text-
 <div id="doll-zone" aria-hidden="false">
   <div id="doll-swing">
     <div id="doll-string"></div><div id="doll-knot"></div>
-    <div id="doll" title="میوز" role="button" aria-label="میوز؛ برای شنیدن صدایش کلیک کن">
+    <div id="doll" title="میوز" role="button" aria-label="میوز؛ برای بازی کلیک کن">
       <img class="doll-poster" src="assets/doll-poster.webp" alt="" aria-hidden="true">
       <video id="doll-video" muted loop playsinline preload="none" poster="assets/doll-poster.webp"></video>
-      <button id="voice-toggle" type="button" aria-pressed="false" aria-label="روشن‌کردن صدای میوز" title="صدای میوز">🔇</button>
     </div>
   </div>
   <div id="bubble" role="status"></div>
@@ -696,97 +691,20 @@ html[dir="ltr"] .sec-sub,html[dir="ltr"] .card p,html[dir="ltr"] details p{text-
     if(holdMs)lockUntil=Date.now()+holdMs;
   }
   var dollEl=document.getElementById("doll");
-  /* doll voice: pre-recorded clips in assets/voice/, bubble stays while speaking */
-  var voiceOn=false; try{ voiceOn=localStorage.getItem("mc-voice")==="1"; }catch(e){}
-  var voiceBtn=document.getElementById("voice-toggle");
-  var audioEl=new Audio(); audioEl.preload="none";
-  /* Opus clips (~15-20 KB) where supported, MP3 fallback elsewhere;
-     clips stay lazy (preload=none) so voice never weighs on first paint */
-  var voiceExt=(audioEl.canPlayType&&audioEl.canPlayType('audio/ogg; codecs="opus"'))?".opus":".mp3";
-  var audioCtx=null, analyser=null, talkRaf=null;
-  function setVoiceUI(){
-    if(!voiceBtn)return;
-    voiceBtn.textContent=voiceOn?"🔊":"🔇";
-    voiceBtn.classList.toggle("on",voiceOn);
-    voiceBtn.setAttribute("aria-pressed",voiceOn?"true":"false");
-    voiceBtn.setAttribute("aria-label",voiceOn?"خاموش‌کردن صدای میوز":"روشن‌کردن صدای میوز");
-    voiceBtn.title=voiceOn?"صدای میوز روشن است":"صدای میوز";
-  }
-  function stopTalk(){
-    if(talkRaf)cancelAnimationFrame(talkRaf);
-    talkRaf=null;
-    if(dollEl){ dollEl.classList.remove("talking"); dollEl.style.setProperty("--talk","0"); }
-  }
-  function startTalkSync(){
-    try{
-      if(!audioCtx){
-        var AC=window.AudioContext||window.webkitAudioContext;
-        if(!AC)return;
-        audioCtx=new AC();
-        var src=audioCtx.createMediaElementSource(audioEl);
-        analyser=audioCtx.createAnalyser(); analyser.fftSize=256;
-        src.connect(analyser); analyser.connect(audioCtx.destination);
-      }
-      if(audioCtx.state==="suspended")audioCtx.resume();
-      var data=new Uint8Array(analyser.frequencyBinCount);
-      (function loop(){
-        analyser.getByteFrequencyData(data);
-        var sum=0; for(var i=0;i<data.length;i++)sum+=data[i];
-        var lvl=Math.min(1,(sum/data.length)/65);
-        if(dollEl)dollEl.style.setProperty("--talk",lvl.toFixed(3));
-        talkRaf=requestAnimationFrame(loop);
-      })();
-    }catch(e){ /* CSS pulse on .talking is the fallback */ }
-  }
-  /* only lines with real video-voice clips speak; the rest stay text-only
-     until their takes exist (the rejected TTS clips must not ship) */
-  var VOICE_KEYS={hero:1,why:1,how:1};
-  function speak(key){
-    if(!voiceOn||!key||!VOICE_KEYS[key])return;
-    audioEl.pause();
-    audioEl.src="assets/voice/"+key+voiceExt;
-    audioEl.currentTime=0;
-    if(dollEl)dollEl.classList.add("talking");
-    audioEl.onended=stopTalk;
-    audioEl.onerror=stopTalk;
-    audioEl.onloadedmetadata=function(){
-      if(isFinite(audioEl.duration)){
-        clearTimeout(bubbleTimer);
-        bubbleTimer=setTimeout(function(){bubble.classList.remove("show");},Math.max(3500,audioEl.duration*1000+600));
-      }
-    };
-    var p=audioEl.play();
-    if(p&&p.catch)p.catch(stopTalk);
-    startTalkSync();
-  }
-  function say(html,ms,key){
+  /* doll speech: text bubbles only (voice removed at dalroot's order) */
+  try{ localStorage.removeItem("mc-voice"); }catch(e){}
+  var lastSayAt=0;
+  function say(html,ms){
     bubble.innerHTML=html;
     bubble.classList.add("show");
+    if(dollEl)dollEl.classList.add("bobbing");
+    lastSayAt=Date.now();
     clearTimeout(bubbleTimer);
-    bubbleTimer=setTimeout(function(){bubble.classList.remove("show");},ms||4200);
-    speak(key);
+    bubbleTimer=setTimeout(function(){
+      bubble.classList.remove("show");
+      if(dollEl)dollEl.classList.remove("bobbing");
+    },ms||4600);
   }
-  function enableVoice(){
-    if(voiceOn)return;
-    voiceOn=true;
-    try{ localStorage.setItem("mc-voice","1"); }catch(e){}
-    setVoiceUI();
-    /* warm the first clip (~20 KB) so the first line starts instantly */
-    try{ var pre=new Audio(); pre.preload="auto"; pre.src="assets/voice/hero"+voiceExt; }catch(e){}
-  }
-  if(voiceBtn)voiceBtn.addEventListener("click",function(ev){
-    ev.stopPropagation();
-    if(voiceOn){
-      voiceOn=false;
-      try{ localStorage.setItem("mc-voice","0"); }catch(e){}
-      audioEl.pause(); stopTalk(); setVoiceUI();
-      say("صدا خاموش شد؛ هر وقت خواستی، دکمهٔ بلندگو را بزن.",3600);
-    }else{
-      enableVoice();
-      say(LINES.hero,6400,"hero");
-    }
-  });
-  setVoiceUI();
   video.addEventListener("ended",function(){ if(current==="milestone"||current==="flip"){ setState("idle"); } });
 
   /* section awareness */
@@ -813,11 +731,11 @@ html[dir="ltr"] .sec-sub,html[dir="ltr"] .card p,html[dir="ltr"] details p{text-
       var id=e.target.id||"hero";
       if(Date.now()<lockUntil)return;
       setState(sectionState[id]||"idle");
-      if(!seen[id]){seen[id]=true;say(LINES[id]||LINES.hero,undefined,id||"hero");}
+      if(!seen[id]){seen[id]=true;say(LINES[id]||LINES.hero,5200);dropImpulse(34);}
     });
   },{threshold:.35});
   ["why","how","features","status","faq"].forEach(function(id){var el=document.getElementById(id);if(el)sio.observe(el);});
-  setTimeout(function(){ if(!seen.hero){seen.hero=true;say(LINES.hero,5200,"hero");} },900);
+  setTimeout(function(){ if(!seen.hero){seen.hero=true;say(LINES.hero,5200);} },900);
 
   /* CTA hovers */
   document.querySelectorAll("[data-doll]").forEach(function(el){
@@ -825,13 +743,13 @@ html[dir="ltr"] .sec-sub,html[dir="ltr"] .card p,html[dir="ltr"] details p{text-
     el.addEventListener("mouseleave",function(){ if(Date.now()>=lockUntil)setState("idle"); });
   });
 
-  /* doll click: celebrate, then flip */
+  /* doll click: elastic fall + celebrate, every third click a flip */
   var clicks=0;
   doll.addEventListener("click",function(){
-    if(!voiceOn){ enableVoice(); clicks++; setState("milestone",4200); say(LINES.hero,6400,"hero"); return; }
     clicks++;
-    if(clicks%3===0){ setState("flip",2600); say("دیدی؟ هنوز هم می‌تونم بچرخم.",4200,"click-flip"); }
-    else{ setState("milestone",4200); say("آفرین! همین انرژی را برای انتشار نگه دار.",4800,"click-milestone"); }
+    dropImpulse(95);
+    if(clicks%3===0){ setState("flip",2600); say("دیدی؟ هنوز هم می‌تونم بچرخم.",4200); }
+    else{ setState("milestone",4200); say("آفرین! همین انرژی را برای انتشار نگه دار.",4800); }
   });
 
   /* idle variety: every ~25s of stillness, a small living moment */
@@ -844,37 +762,69 @@ html[dir="ltr"] .sec-sub,html[dir="ltr"] .card p,html[dir="ltr"] details p{text-
   /* near footer: wave goodbye with waking */
   window.addEventListener("scroll",function(){
     var nearBottom=(window.innerHeight+window.scrollY)>document.body.scrollHeight-420;
-    if(nearBottom&&Date.now()>=lockUntil&&current!=="waking"){ setState("waking"); say("رسیدیم ته صفحه؛ انتشار نزدیک است. در کانال منتظرتیم.",5600,"footer"); }
+    if(nearBottom&&Date.now()>=lockUntil&&current!=="waking"){ setState("waking"); say("رسیدیم ته صفحه؛ انتشار نزدیک است. در کانال منتظرتیم.",5600); }
   },{passive:true});
 
-  /* doll leans toward cursor + swings with scroll */
+  /* doll physics: pendulum swing + elastic string.
+     The doll hangs from the top of the site and travels with the user:
+     it sways gently, leans toward the cursor, swings harder on scroll,
+     and every so often FALLS — the string stretches with a spring bounce,
+     then gathers back up. Scrolling down also lowers it a little. */
   var zone=document.getElementById("doll-zone"), swing=document.getElementById("doll-swing"), stringEl=document.getElementById("doll-string");
+  var reducedMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var lean=0, leanT=0, lastY=window.scrollY, vel=0, angle=0, angVel=0, t0=performance.now();
+  var scrollProg=0;
+  function baseStringPx(){ return window.innerWidth<=680?70:88; }
+  var strL=baseStringPx(), strV=0, dropUntil=0, nextDropAt=t0+9000;
+  function dropImpulse(px){
+    if(reducedMotion)return;
+    strV+=px*.055;
+    dropUntil=performance.now()+2600;
+  }
   window.addEventListener("mousemove",function(e){
     leanT=((e.clientX/window.innerWidth)-.5)*16;
   },{passive:true});
   window.addEventListener("scroll",function(){
     var y=window.scrollY; vel=y-lastY; lastY=y;
     angVel+=Math.max(-.9,Math.min(.9,vel*.004));
-    var prog=y/Math.max(1,document.body.scrollHeight-window.innerHeight);
-    stringEl.style.height=(88+prog*70)+"px";
-    if(Math.abs(vel)>46&&Date.now()>=lockUntil&&current==="idle"){ setState("flip",1800); }
+    scrollProg=y/Math.max(1,document.body.scrollHeight-window.innerHeight);
+    if(Math.abs(vel)>46&&Date.now()>=lockUntil&&current==="idle"){ setState("flip",1800); dropImpulse(46); }
   },{passive:true});
-  (function physics(now){
-    lean+=(leanT-lean)*.06;
-    zone.style.transform="translateX("+lean.toFixed(1)+"px)";
-    var base=Math.sin((now-t0)/1400)*3.2;
-    angVel+=(-angle*.012)-angVel*.045;
-    angle+=angVel;
-    swing.style.transform="rotate("+(base+angle).toFixed(2)+"deg)";
-    requestAnimationFrame(physics);
-  })(t0);
-  /* rotating jokes */
+  if(reducedMotion){
+    stringEl.style.height=baseStringPx()+"px";
+    zone.style.setProperty("--string-l",baseStringPx()+"px");
+  }else{
+    (function physics(now){
+      lean+=(leanT-lean)*.06;
+      zone.style.transform="translateX("+lean.toFixed(1)+"px)";
+      var base=Math.sin((now-t0)/1400)*3.2;
+      angVel+=(-angle*.012)-angVel*.045;
+      angle+=angVel;
+      swing.style.transform="rotate("+(base+angle).toFixed(2)+"deg)";
+      /* elastic string: periodic fall, spring bounce, retract */
+      if(now>nextDropAt&&now>dropUntil){
+        dropUntil=now+2800;
+        nextDropAt=now+15000+Math.random()*9000;
+      }
+      var strBase=baseStringPx()+scrollProg*36;
+      var strTarget=(now<dropUntil)?strBase+78:strBase;
+      strV+=(strTarget-strL)*.045;
+      strV*=.86;
+      strL+=strV;
+      if(strL<56)strL=56;
+      if(strL>216)strL=216;
+      stringEl.style.height=strL.toFixed(1)+"px";
+      zone.style.setProperty("--string-l",strL.toFixed(1)+"px");
+      requestAnimationFrame(physics);
+    })(t0);
+  }
+  /* rotating jokes — sparse, and never right after another bubble */
   var jokeIdx=0;
   setInterval(function(){
     if(document.hidden||Date.now()<lockUntil)return;
-    say(JOKES[jokeIdx%JOKES.length],4600,"joke"+(jokeIdx%JOKES.length+1)); jokeIdx++;
-  },34000);
+    if(Date.now()-lastSayAt<14000)return;
+    say(JOKES[jokeIdx%JOKES.length],4600); jokeIdx++;
+  },45000);
 
   /* gate opens on scroll */
   var gate=document.getElementById("gatebox");
@@ -909,7 +859,7 @@ html[dir="ltr"] .sec-sub,html[dir="ltr"] .card p,html[dir="ltr"] details p{text-
         awVerdict.className="aw-verdict good";
         awVerdict.textContent="ALL GOOD — all Muse traffic goes through the local proxy. Bypass: 0.";
         awSet("milestone","All good · celebrating"); setState("milestone",4200);
-        say("در نسخهٔ واقعی هم همین‌قدر تمیز تمام می‌شود؛ صفر نشت.",4800,"autofix-done");
+        say("در نسخهٔ واقعی هم همین‌قدر تمیز تمام می‌شود؛ صفر نشت.",4800);
         awBtn.disabled=false; awRunning=false; return;
       }
       awSteps[i].className="run"; i++; setTimeout(step,640);
