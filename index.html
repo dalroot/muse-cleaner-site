@@ -78,6 +78,11 @@ section{padding:84px 0}
 .card p{color:#5C4C3D;font-size:15.5px}
 .quote{margin-top:34px;background:linear-gradient(135deg,#FFF3E8,#FFE9DC);border:1px solid #F6D9C4;border-radius:var(--radius);padding:28px 30px;font-size:clamp(18px,2.6vw,23px);font-weight:800;line-height:1.8;text-align:center}
 .quote span{color:var(--coral-ink)}
+.countries{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;box-shadow:var(--shadow)}
+.countries h3{font-size:21px;font-weight:900;margin-bottom:8px}
+.countries p{color:#5C4C3D;font-size:15.5px}
+.cchips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.cchips span{background:#FFF6EC;border:1px solid #F3DCC8;border-radius:999px;padding:6px 15px;font-size:14px;font-weight:800}
 
 /* gate visual */
 .gate{margin-top:38px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;overflow:hidden}
@@ -162,9 +167,8 @@ footer{background:#241A12;color:#D8C6B2;padding:56px 0 34px;margin-top:20px}
 
 /* ---------- hanging doll ---------- */
 #doll-zone{position:fixed;top:0;inset-inline-end:176px;z-index:70;width:118px;pointer-events:none}
-#doll-swing{transform-origin:50% 0;animation:swing 4.6s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(3.2deg)}50%{transform:rotate(-3.2deg)}}
-#doll-string{width:2px;height:88px;margin:0 auto;background:linear-gradient(#D9BFA5,#EAD9C4)}
+#doll-swing{transform-origin:50% 0;will-change:transform}
+#doll-string{width:2px;height:88px;margin:0 auto;background:linear-gradient(#D9BFA5,#EAD9C4);transition:height .3s ease-out}
 #doll-knot{width:9px;height:9px;border-radius:50%;background:var(--coral);margin:-3px auto 0;box-shadow:0 2px 6px rgba(217,72,59,.4)}
 #doll{pointer-events:auto;cursor:pointer;width:118px;height:118px;margin-top:-4px;filter:drop-shadow(0 12px 18px rgba(180,110,60,.25));transition:transform .3s}
 #doll:hover{transform:scale(1.06)}
@@ -210,8 +214,8 @@ footer{background:#241A12;color:#D8C6B2;padding:56px 0 34px;margin-top:20px}
   <div class="wrap hero-grid">
     <div>
       <span class="chip"><span class="dot"></span> نسخهٔ نهایی آلفا در پرداخت نهایی</span>
-      <h1>ورود <span class="grad">بدون نشت</span> <span style="white-space:nowrap">به Muse</span><br>بدون گیت منطقه‌ای</h1>
-      <p class="lead">Muse Cleaner ورود یک‌کلیکی و امن به Muse در ویندوز است: پروکسی محلی‌ات را پیدا می‌کند، ترافیک Muse را حصار می‌کشد تا هیچ اتصال مستقیمی بیرون نرود، محیط را با خروجی هماهنگ می‌کند و با مجموعه‌ای از <b>پچ‌های هدفمند روی نقاط دور زدن گیت</b>، در پایان ممیزی زندهٔ اتصال‌ها را نشانت می‌دهد.</p>
+      <h1>ابزاری برای <span class="grad">دور زدن تحریم‌های منطقه‌ای</span> Muse</h1>
+      <p class="lead">Muse Cleaner برای دور زدن تحریم‌های منطقه‌ای ساخته شده است: ورود یک‌کلیکی و بدون نشت به Muse در ویندوز. پروکسی محلی‌ات را پیدا می‌کند، ترافیک Muse را حصار می‌کشد تا هیچ اتصال مستقیمی بیرون نرود، محیط را با خروجی هماهنگ می‌کند و با مجموعه‌ای از <b>پچ‌های هدفمند روی نقاط دور زدن گیت</b>، در پایان ممیزی زندهٔ اتصال‌ها را نشانت می‌دهد.</p>
       <div class="gate-points">
         <span class="gp">🎯 پچ‌های گیت منطقه‌ای</span>
         <span class="gp">🚪 نقاط دور زدن گیت ورود</span>
@@ -263,6 +267,13 @@ footer{background:#241A12;color:#D8C6B2;padding:56px 0 34px;margin-top:20px}
           <span>🧭 پچ انتخاب مسیر — مسیر درست نشست انتخاب می‌شود</span>
           <span>🛡️ حصار شبکه — هیچ اتصالی از کنار گیت رد نمی‌شود</span>
         </div>
+      </div>
+    </div>
+    <div class="countries reveal">
+      <h3>کدام کشورها پشت گیت تحریم‌اند؟</h3>
+      <p>تحریم جامع آمریکا امروز این‌ها را می‌بندد: <b>ایران، کوبا و کرهٔ شمالی</b> و مناطق کریمه، دونتسک و لوهانسک. سوریه از تحریم جامع بیرون آمده اما بیشتر سرویس‌ها هنوز در را به رویش می‌بندند؛ روسیه، بلاروس، ونزوئلا و میانمار هم زیر تحریم‌های سنگین هدفمندند. Muse Cleaner برای مردم همهٔ این سرزمین‌هاست.</p>
+      <div class="cchips">
+        <span>🇮🇷 ایران</span><span>🇨🇺 کوبا</span><span>🇰🇵 کرهٔ شمالی</span><span>🇸🇾 سوریه</span><span>🇷🇺 روسیه</span><span>🇧🇾 بلاروس</span><span>🇻🇪 ونزوئلا</span><span>🇲🇲 میانمار</span><span>کریمه · دونتسک · لوهانسک</span>
       </div>
     </div>
     <div class="quote reveal">همه حق دارن از ابزارها استفاده کنن.<br><span>مردم ایران، کوبا، سوریه و بقیهٔ کشورهای تحریمی هیچ گناهی ندارن.</span></div>
@@ -397,13 +408,20 @@ footer{background:#241A12;color:#D8C6B2;padding:56px 0 34px;margin-top:20px}
 
   /* section awareness */
   var LINES={
-    hero:"سلام! من <b>میوزم</b>؛ این ابزار را با dalroot ساختم تا ورودت به Muse بدون نشت باشد.",
-    why:"گیت منطقه‌ای نباید سرنوشتت را تعیین کند. برای همین اینجام.",
-    how:"هشت مرحله، یک کلیک. اگر حصار تأیید نشود، Muse اجرا نمی‌شود؛ خیالت راحت.",
-    features:"حصار فایروال، ممیزی زنده و برگشت کامل؛ همه در یک باینری کوچک.",
-    status:"در پرداخت نهایی‌ایم؛ به‌زودی منتشر می‌شویم. کمی دیگر صبر کن.",
-    faq:"سؤالی داری؟ پایین جواب بیشترشان هست. نبود، در کانال بپرس."
+    hero:"سلام! من <b>میوزم</b>؛ از سقف آویزانم چون گیت منطقه‌ای پایین راهم نداد 😄",
+    why:"گیت تحریم گفت «ورود ممنوع»؛ ما گفتیم «باشه، از پنجره می‌آییم» 🪟",
+    how:"هشت مرحله، یک کلیک. من تاب می‌خورم، او کار می‌کند؛ تقسیم کار عادلانه است.",
+    features:"حصار فایروال، ممیزی زنده، برگشت کامل… و یک عروسک خوش‌تیپ آویزان.",
+    status:"در پرداخت نهایی‌ایم؛ مثل من که منتظر انتشارم، کمی دیگر تاب بخور.",
+    faq:"سؤالی داری؟ پایین جواب بیشترشان هست. نبود، در کانال بپرس؛ من اینجام، آویزان."
   };
+  var JOKES=[
+    "تاب خوردن ورزش مورد علاقه‌ام است؛ تحریم هم جلویش را نمی‌گیرد.",
+    "اگر گیت را دیدی سلام برسان؛ بگو میوز از کنارش رد شد.",
+    "من رباتم ولی دلم برای کاربران تحریمی می‌سوزد؛ خب، مدارم می‌سوزد.",
+    "اسکرول کن، من هم با تو می‌آیم؛ تنها نمی‌مانی.",
+    "پچ‌ها را من نزدم، dalroot زد؛ من فقط خوشگل آویزانم."
+  ];
   var sectionState={hero:"idle",why:"notes",how:"working",features:"making",status:"music",faq:"notes"};
   var seen={};
   var sio=new IntersectionObserver(function(es){
@@ -434,11 +452,11 @@ footer{background:#241A12;color:#D8C6B2;padding:56px 0 34px;margin-top:20px}
   });
 
   /* idle variety: every ~25s of stillness, a small living moment */
-  var idleActs=["music","waking","notes"];
+  var idleActs=["music","waking","notes","flip","making"];
   setInterval(function(){
     if(Date.now()<lockUntil||document.hidden)return;
     if(current==="idle"){ var a=idleActs[Math.floor(Math.random()*idleActs.length)]; setState(a,6000); setTimeout(function(){ if(Date.now()>=lockUntil)setState("idle"); },6000); }
-  },26000);
+  },21000);
 
   /* near footer: wave goodbye with waking */
   window.addEventListener("scroll",function(){
@@ -446,16 +464,34 @@ footer{background:#241A12;color:#D8C6B2;padding:56px 0 34px;margin-top:20px}
     if(nearBottom&&Date.now()>=lockUntil&&current!=="waking"){ setState("waking"); say("رسیدیم ته صفحه؛ انتشار نزدیک است. در کانال منتظرتیم."); }
   },{passive:true});
 
-  /* doll leans toward cursor */
-  var zone=document.getElementById("doll-zone"), lean=0, leanT=0;
+  /* doll leans toward cursor + swings with scroll */
+  var zone=document.getElementById("doll-zone"), swing=document.getElementById("doll-swing"), stringEl=document.getElementById("doll-string");
+  var lean=0, leanT=0, lastY=window.scrollY, vel=0, angle=0, angVel=0, t0=performance.now();
   window.addEventListener("mousemove",function(e){
     leanT=((e.clientX/window.innerWidth)-.5)*16;
   },{passive:true});
-  (function leanLoop(){
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY; vel=y-lastY; lastY=y;
+    angVel+=Math.max(-.9,Math.min(.9,vel*.004));
+    var prog=y/Math.max(1,document.body.scrollHeight-window.innerHeight);
+    stringEl.style.height=(88+prog*70)+"px";
+    if(Math.abs(vel)>46&&Date.now()>=lockUntil&&current==="idle"){ setState("flip",1800); }
+  },{passive:true});
+  (function physics(now){
     lean+=(leanT-lean)*.06;
     zone.style.transform="translateX("+lean.toFixed(1)+"px)";
-    requestAnimationFrame(leanLoop);
-  })();
+    var base=Math.sin((now-t0)/1400)*3.2;
+    angVel+=(-angle*.012)-angVel*.045;
+    angle+=angVel;
+    swing.style.transform="rotate("+(base+angle).toFixed(2)+"deg)";
+    requestAnimationFrame(physics);
+  })(t0);
+  /* rotating jokes */
+  var jokeIdx=0;
+  setInterval(function(){
+    if(document.hidden||Date.now()<lockUntil)return;
+    say(JOKES[jokeIdx%JOKES.length],4600); jokeIdx++;
+  },34000);
 
   /* gate opens on scroll */
   var gate=document.getElementById("gatebox");
