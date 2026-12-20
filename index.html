@@ -271,6 +271,14 @@ footer{background:linear-gradient(180deg,var(--black2),var(--black));color:#D8C6
 @media(max-width:680px){#doll-zone{width:84px;inset-inline-end:12px}#doll{width:84px;height:84px}#doll-string{height:70px}#bubble{width:168px;top:100px;inset-inline-end:76px;font-size:12.5px}
 .nav-links{display:none}.brand{font-size:16px;white-space:nowrap;gap:7px}.brand img{width:30px;height:30px}.nav{padding:9px 12px;gap:8px}.nav .btn-sm{padding:8px 13px;font-size:13px;white-space:nowrap}.star-label{display:none}}
 @media(prefers-reduced-motion:reduce){#doll-swing{animation:none}.reveal{transition:none;opacity:1;transform:none}}
+
+/* ---------- i18n ---------- */
+nav{direction:ltr}
+.lang-switch{display:flex;gap:4px;align-items:center;margin-inline-start:10px}
+.lang-switch button{font:inherit;font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.lang-switch button.active{background:var(--coral-ink,#E85A4F);border-color:transparent;color:#fff}
+html[dir="ltr"] body{text-align:left}
+html[dir="ltr"] .sec-sub,html[dir="ltr"] .card p,html[dir="ltr"] details p{text-align:left}
 </style>
 </head>
 <body>
@@ -295,7 +303,7 @@ footer{background:linear-gradient(180deg,var(--black2),var(--black));color:#D8C6
     <div class="nav-links">
       <a href="#why">چرا؟</a><a href="#how">چطور کار می‌کند</a><a href="#features">قابلیت‌ها</a><a href="#status">وضعیت</a><a href="#faq">پرسش‌ها</a>
     </div>
-    <a class="btn btn-ghost btn-sm" href="https://github.com/dalroot/muse-cleaner" target="_blank" rel="noopener" data-doll="milestone">⭐<span class="star-label"> ستاره</span> <b id="star-count-nav"></b></a>
+    <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="fa" class="active">فا</button><button type="button" data-lang-btn="ar">عر</button></span><a class="btn btn-ghost btn-sm" href="https://github.com/dalroot/muse-cleaner" target="_blank" rel="noopener" data-doll="milestone">⭐<span class="star-label"> ستاره</span> <b id="star-count-nav"></b></a>
     <a class="btn btn-primary btn-sm" href="#download" data-doll="working">دانلود</a>
   </div>
 </nav>
@@ -886,5 +894,6 @@ footer{background:linear-gradient(180deg,var(--black2),var(--black));color:#D8C6
   }).catch(function(){});
 })();
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
